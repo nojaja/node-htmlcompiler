@@ -114,8 +114,8 @@
 				
 				console.log("outputFile:"+outputFile1);
 				console.log("elementNames:"+webComponentParser.elementNames);
-				fs.writeFile(outputFile1, source);
-				fs.writeFile(outputFile2, JSON.stringify(webComponentParser.elementNames));
+				fs.writeFileSync(outputFile1, source);
+				fs.writeFileSync(outputFile2, JSON.stringify(webComponentParser.elementNames));
 		});
 		
 	}
