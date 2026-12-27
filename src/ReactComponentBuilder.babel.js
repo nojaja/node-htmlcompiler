@@ -29,7 +29,10 @@ import Builder from './Builder.babel.js'
       }).join('');
     }
     createAttribute(key,attributes) {
-      if(attributes.length==0) return(`'${key}':true`);
+      if(attributes.length === 0) {
+        // htmlparser は value="" も disabled のような値のない属性も空配列で返す。
+        return key === 'value' ? "'value':''" : `'${key}':true`;
+      }
       key=(key=="class")?"className":key;
       return(`'${key}':${attributes.join('+')}`);
     }
