@@ -29,6 +29,19 @@ describe('CSSBuilder', () => {
   });
 });
 
+describe('ReactComponentBuilder', () => {
+  test.each(['""', "''"])('value=%s は空文字列として扱い、値のない disabled は true にする', (value) => {
+    const builder = new ReactComponentBuilder({});
+    new Compiler([builder], {}).compile(parseHtml(
+      `<input type="file" name="file_data" value=${value} multiple="multiple" disabled />`
+    ));
+    const source = builder.getNodes();
+    expect(source).toContain("'value':''");
+    expect(source).toContain("'multiple':'multiple'");
+    expect(source).toContain("'disabled':true");
+  });
+});
+
 describe('WebComponentParser + ReactComponentBuilder', () => {
   beforeAll(() => {
     // WebComponentParser#build はグローバルの Compiler を使う
