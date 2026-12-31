@@ -1,6 +1,6 @@
 {
   "name": "@nojaja/htmlcompiler",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "webcomponents to html compiler",
   "keywords": [
     "html",
@@ -47,7 +47,7 @@
   },
   "homepage": "https://github.com/nojaja/node-htmlcompiler",
   "overrides": {
-    "glob": "^14.0.6",
+    "glob": "^15.0.20",
     "test-exclude": {
       "minimatch": "^11.0.31"
     }
